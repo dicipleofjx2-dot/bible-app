@@ -304,7 +304,7 @@ export default function TargetScreen() {
             sharing ? (
               <Card>
                 <Field label="교회에 보일 이름(별명)" value={alias} onChangeText={setAlias} placeholder="예: 직장 동료 민수 씨" hint="실명을 적지 마세요. 누구인지 본인만 알 수 있게요." />
-                <Field label="함께 기도해 주세요" value={topic} onChangeText={setTopic} multiline placeholder="예: 마음이 열려 12월 6일 예배에 함께 오게 해 주세요" />
+                <Field label="함께 기도해 주세요" value={topic} onChangeText={setTopic} multiline placeholder="예: 마음이 열려 12월 13일 예배에 함께 오게 해 주세요" />
                 <View style={styles.row}>
                   <Btn label="나누기" onPress={doShare} disabled={busy} />
                   <Btn label="취소" tone="ghost" onPress={() => setSharing(false)} />
