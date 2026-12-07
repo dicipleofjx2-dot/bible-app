@@ -98,6 +98,21 @@ const HOME_TILES: HomeTile[] = [
   // 로그인을 요구하지 않는다 — 예배 목록은 교회로 갈려 있어서 로그아웃 상태로는
   // 비어 보이지만, 그때는 교회 유튜브 채널을 대신 걸어 둔다. 첫 칸에서 로그인
   // 화면으로 내보내면 들어와 보기도 전에 돌아선다.
+  // 성경통독도우미 — 다시 홈 첫 칸으로(2026-12-08 사장님 요청). 데이빗바이블의
+  // 핵심은 큐티와 성경통독이다. 큐티는 맨 위 「QT 시작하기」 카드가 맡고,
+  // 통독은 이 칸이 맡는다. 10-27에 에듀센터로 넣었던 것을 되돌렸다.
+  { key: 'readingHelper', emoji: '📆', label: 'home.readingHelper', href: '/reading-helper' as Href },
+  // 새부대교회 홈페이지 — 매거진 안에 한 줄이 있었지만 두 걸음이 필요했다(2026-11-27).
+  // 2026-12-08: 교회 사역의 중심은 홈페이지, 이 앱은 큐티·통독·알림이라 통독 바로 다음 칸으로 올렸다.
+  // 바로 열리도록 바둑판에 칸을 둔다. 같은 창 이름(churchHome)을 써서 탭이 늘지 않는다.
+  {
+    key: 'churchHome',
+    emoji: '🏠',
+    Mark: ChurchHomeMark,
+    label: 'home.churchHome',
+    href: '/',
+    external: { url: 'https://newwineskin.co.kr/', window: APP_WINDOW.churchHome },
+  },
   { key: 'worship', emoji: '⛪', label: 'home.worship', href: '/worship' as Href },
   // 중보기도센터(옛 24시간 기도의 집) — 다른 앱이다(prayer.dgaiworks.com).
   // 영성부 사역의 핵심이고, 교회의 기도제목은 **여기서만** 올린다(2026-10-02).
@@ -138,16 +153,6 @@ const HOME_TILES: HomeTile[] = [
   // 새부대매거진(New Wine) — 매거진과 새부대 방송, 교회 홈페이지가 그 안에 있다.
   // 소식은 읽는 것과 듣는 것으로 오므로 한 칸에 욱여넣지 않는다.
   { key: 'newWine', emoji: '🍇', label: 'home.newWine', href: '/newwine' as Href },
-  // 새부대교회 홈페이지 — 매거진 안에 한 줄이 있었지만 두 걸음이 필요했다(2026-11-27).
-  // 바로 열리도록 바둑판에 칸을 둔다. 같은 창 이름(churchHome)을 써서 탭이 늘지 않는다.
-  {
-    key: 'churchHome',
-    emoji: '🏠',
-    Mark: ChurchHomeMark,
-    label: 'home.churchHome',
-    href: '/',
-    external: { url: 'https://newwineskin.co.kr/', window: APP_WINDOW.churchHome },
-  },
 ];
 
 export default function HomeScreen() {

@@ -27,16 +27,7 @@ export default function EduHubScreen() {
   const sections: HubSection[] = [
     {
       items: [
-        {
-          /*
-           * 성경통독도우미 — 홈 바둑판에서 이리로 옮겼다(2026-10-27 사장님 요청).
-           * 퀴즈를 풀며 통독을 이어 가는 곳이니 배우는 자리가 맞다.
-           */
-          emoji: '📆',
-          label: '성경통독도우미',
-          description: '퀴즈로 짚어 가며 성경을 끝까지 읽는 도우미',
-          href: '/reading-helper',
-        },
+        // 성경통독도우미는 2026-12-08 홈 바둑판 첫 칸으로 다시 나갔다(앱의 핵심 기능).
         {
           emoji: '🗺️',
           label: '바이블 저니',

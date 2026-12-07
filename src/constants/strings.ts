@@ -44,7 +44,7 @@ export const STRINGS = {
   'home.qtMeditation': { ko: 'QT 묵상', en: 'QT Meditation' },
   'home.bibleStudy': { ko: '성경연구', en: 'Bible Study' },
   'home.shepherdLetter': { ko: '목자의 편지', en: "Pastor's Letter" },
-  'home.readingHelper': { ko: '성경통독도우미', en: 'Bible Reading Helper' },
+  'home.readingHelper': { ko: '성경통독\n도우미', en: 'Bible Reading\nHelper' },
   // 목장마을ON 들어가는 칸. 새부대교회가 부르는 이름을 그대로 쓴다 — 「목장」은
   // 교회마다 다르게 부르지만(구역·셀·목장), 성도는 자기 교회 말로만 찾는다.
   'home.village': { ko: '신바람목장', en: 'Cell Village' },

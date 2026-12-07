@@ -5,43 +5,45 @@
  * 것은 전혀 다르다. 앞은 저작물을 복제해 배포하는 것이고, 뒤는 저작권자가 직접
  * 제공하는 자리로 안내하는 것뿐이다. 그래서 큐티 본문은 여기로 보낸다.
  *
- * 주소 형식은 2026-08-22에 실제 사이트에서 확인했다.
- *   https://www.bskorea.or.kr/bible/korbibReadpage.php?version=GAE&book=ezk&chap=9&sec=6
- * `version=GAE`가 개역개정, `book`은 아래 세 글자 코드, `sec`은 그 장에서
- * 화면이 맞춰 줄 절이다.
+ * 주소 형식 (2026-12-08 실제 사이트에서 확인):
+ *   https://bible.bskorea.or.kr/bible/NKRV/EZK.9
+ * 성서공회의 새 「성경플랫폼」이다. 예전 korbibReadpage.php 는 컴퓨터용 화면이라
+ * 휴대폰에서 글씨가 작고 옆으로 밀렸다. 새 곳은 휴대폰 화면에 맞고, 로그인 없이
+ * 읽히며, 앞뒤 장 화살표가 있다. `NKRV`가 개역개정, 책은 아래 USFM 코드.
+ * 절까지 붙이면(EZK.9.6) 그 한 절만 보여 주므로 장 단위로 보낸다.
  */
 
-const BASE = 'https://www.bskorea.or.kr/bible/korbibReadpage.php';
+const BASE = 'https://bible.bskorea.or.kr/bible';
 
 /** 개역개정 */
-const VERSION = 'GAE';
+const VERSION = 'NKRV';
 
 /**
- * 성서공회의 66권 코드. 사이트의 선택 상자에서 그대로 받아 적었다.
+ * 66권 코드(USFM). 66권 모두 새 사이트에서 열리는 것을 확인했다.
  *
  * 우리 DB의 book_id(창세기 1 … 요한계시록 66) 순서와 같다. 이름으로 맞추면
  * 「요한1서」·「요한일서」처럼 표기가 갈릴 때 조용히 어긋나므로 번호로 맞춘다.
  */
 const BOOK_CODES = [
-  'gen', 'exo', 'lev', 'num', 'deu', 'jos', 'jdg', 'rut', '1sa', '2sa',
-  '1ki', '2ki', '1ch', '2ch', 'ezr', 'neh', 'est', 'job', 'psa', 'pro',
-  'ecc', 'sng', 'isa', 'jer', 'lam', 'ezk', 'dan', 'hos', 'jol', 'amo',
-  'oba', 'jnh', 'mic', 'nam', 'hab', 'zep', 'hag', 'zec', 'mal', 'mat',
-  'mrk', 'luk', 'jhn', 'act', 'rom', '1co', '2co', 'gal', 'eph', 'php',
-  'col', '1th', '2th', '1ti', '2ti', 'tit', 'phm', 'heb', 'jas', '1pe',
-  '2pe', '1jn', '2jn', '3jn', 'jud', 'rev',
+  'GEN', 'EXO', 'LEV', 'NUM', 'DEU', 'JOS', 'JDG', 'RUT', '1SA', '2SA',
+  '1KI', '2KI', '1CH', '2CH', 'EZR', 'NEH', 'EST', 'JOB', 'PSA', 'PRO',
+  'ECC', 'SNG', 'ISA', 'JER', 'LAM', 'EZK', 'DAN', 'HOS', 'JOL', 'AMO',
+  'OBA', 'JON', 'MIC', 'NAM', 'HAB', 'ZEP', 'HAG', 'ZEC', 'MAL', 'MAT',
+  'MRK', 'LUK', 'JHN', 'ACT', 'ROM', '1CO', '2CO', 'GAL', 'EPH', 'PHP',
+  'COL', '1TH', '2TH', '1TI', '2TI', 'TIT', 'PHM', 'HEB', 'JAS', '1PE',
+  '2PE', '1JN', '2JN', '3JN', 'JUD', 'REV',
 ];
 
 /**
- * 이 본문을 성서공회에서 여는 주소.
+ * 이 본문을 성서공회에서 여는 주소 (장 단위).
  *
  * 모르는 book_id면 null을 돌려준다 — 엉뚱한 곳으로 보내느니 단추를 안 보이는
- * 편이 낫다.
+ * 편이 낫다. startVerse 는 예전 주소와 호출부를 맞추려고 받기만 한다.
  */
-export function bskoreaReadUrl(bookId: number, chapter: number, startVerse: number): string | null {
+export function bskoreaReadUrl(bookId: number, chapter: number, _startVerse: number): string | null {
   const code = BOOK_CODES[bookId - 1];
-  if (!code) return null;
-  return `${BASE}?version=${VERSION}&book=${code}&chap=${chapter}&sec=${Math.max(1, startVerse)}`;
+  if (!code || chapter < 1) return null;
+  return `${BASE}/${VERSION}/${code}.${chapter}`;
 }
 
 /**
