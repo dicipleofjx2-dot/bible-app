@@ -53,23 +53,38 @@ export const FLOOD_YEAR = PEOPLE[9].birth + 600; // 1656
 export const MAX_YEAR = 2100;
 
 // ── 시간표(30fps) ──────────────────────────────────────────
+// 녹음(narration.json)이 있으면 그 길이만큼 장면이 늘어난다. 없으면 기본 길이.
+import NARR from './narration.json';
 export const FPS = 30;
-export const TITLE = 120;
-export const segLen = (p: Person) =>
-  p.special === 'noah' ? 270 : p.special ? 210 : 78;
+export const NARRATION = NARR as { seconds: (number | null)[]; files: (string | null)[]; music: string | null };
+const nf = (k: number) => (NARRATION.seconds[k] ? Math.ceil(NARRATION.seconds[k]! * FPS) : 0);
+export const NARR_LEAD = { title: 15, seg: 10, finale: 20 }; // 장면 시작 후 말이 시작되는 프레임
+const TAIL = 24; // 말이 끝난 뒤 숨 고르기
+
+export const TITLE = Math.max(120, NARR_LEAD.title + nf(0) + TAIL);
+const baseLen = (p: Person) => (p.special === 'noah' ? 270 : p.special ? 210 : 78);
+const LENS = RAW.map((p, i) => Math.max(baseLen(p as Person), NARR_LEAD.seg + nf(i + 1) + TAIL));
+export const segLen = (p: Person) => LENS[PEOPLE.indexOf(p)];
 export const GROW = (p: Person) => (p.special ? 66 : 42); // 막대가 자라는 시간
 
 export const SEG_START: number[] = (() => {
   let t = TITLE;
-  return PEOPLE.map((p) => {
+  return LENS.map((len) => {
     const s = t;
-    t += segLen(p);
+    t += len;
     return s;
   });
 })();
-export const CHART_END = SEG_START[9] + segLen(PEOPLE[9]);
-export const FINALE = 360;
+export const CHART_END = SEG_START[9] + LENS[9];
+export const FINALE = Math.max(360, NARR_LEAD.finale + nf(11) + 90);
 export const TOTAL = CHART_END + FINALE;
+
+/** 녹음 구간 [시작, 끝) 프레임 — 이때 배경음악을 줄인다 */
+export const NARR_CLIPS: { file: string; from: number; frames: number }[] = NARRATION.files.flatMap((file, k) => {
+  if (!file) return [];
+  const from = k === 0 ? NARR_LEAD.title : k === 11 ? CHART_END + NARR_LEAD.finale : SEG_START[k - 1] + NARR_LEAD.seg;
+  return [{ file, from, frames: nf(k) }];
+});
 
 // 장면 속 사건(절대 프레임)
 export const EVT = {

@@ -6,14 +6,14 @@
   "scripts": {
     "studio": "remotion studio src/index.ts",
     "render": "tsx scripts/render.mts",
-    "genesis5": "tsx scripts/gen-genesis5-audio.mts && tsx scripts/render-comp.mts Genesis5",
+    "genesis5": "tsx scripts/narration.mts && tsx scripts/gen-genesis5-audio.mts && tsx scripts/render-comp.mts Genesis5",
     "flood": "tsx scripts/gen-flood-audio.mts && tsx scripts/render-comp.mts Flood",
     "relay": "tsx scripts/gen-relay-audio.mts && tsx scripts/render-comp.mts Relay",
     "flood3d": "tsx scripts/gen-flood-audio.mts && tsx scripts/render-comp.mts Flood3D",
     "floodart": "tsx scripts/gen-flood-audio.mts && tsx scripts/render-comp.mts FloodArt",
     "check": "tsx scripts/check-schedule.ts && tsc --noEmit",
     "floodai": "NODE_USE_ENV_PROXY=1 tsx scripts/gen-ai.mts flood && tsx scripts/gen-flood-audio.mts && tsx scripts/render-comp.mts FloodAI",
-    "genesis5ai": "NODE_USE_ENV_PROXY=1 tsx scripts/gen-ai.mts genesis5 && tsx scripts/gen-genesis5-audio.mts && tsx scripts/render-comp.mts Genesis5AI",
+    "genesis5ai": "tsx scripts/narration.mts && NODE_USE_ENV_PROXY=1 tsx scripts/gen-ai.mts genesis5 && tsx scripts/gen-genesis5-audio.mts && tsx scripts/render-comp.mts Genesis5AI",
     "prompts": "tsx scripts/export-prompts.mts"
   },
   "dependencies": {

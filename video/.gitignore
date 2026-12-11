@@ -1,3 +1,5 @@
 node_modules
 out
 public/*.wav
+public/music/*
+!public/music/.gitkeep

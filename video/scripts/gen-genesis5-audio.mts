@@ -3,11 +3,14 @@
 //       홍수 물소리 · 노아 장조 화음 · 마지막 카드 종 세 번 + 해결 화음
 import path from 'node:path';
 import { createMix } from './lib/synth.mts';
-import { EVT, FPS, GROW, PEOPLE, SEG_START, TITLE, TOTAL } from '../src/genesis5/data';
+import { EVT, FPS, GROW, NARRATION, PEOPLE, SEG_START, TITLE, TOTAL } from '../src/genesis5/data';
 
 const sec = (frame: number) => frame / FPS;
 const end = sec(TOTAL);
-const { bell, chord, shimmer, noise, save } = createMix(end);
+const mix = createMix(end);
+const { bell, shimmer, noise, save } = mix;
+// 배경음악을 넣으면 화음(패드)은 빼고 종·반짝임·물소리 같은 효과음만 남긴다 — 조성이 부딪히지 않게
+const chord: typeof mix.chord = NARRATION.music ? () => {} : mix.chord;
 
 // ── 배치 ───────────────────────────────────────────────
 const D = 73.42; // D2

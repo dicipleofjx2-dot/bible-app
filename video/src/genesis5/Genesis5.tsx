@@ -1,9 +1,9 @@
 import React from 'react';
-import { AbsoluteFill, Audio, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing } from 'remotion';
+import { AbsoluteFill, Audio, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing } from 'remotion';
 import { Background } from '../components/parts';
 import type { Backdrop } from './aiScenes';
 import { C, CHANNEL, fontFamily } from '../theme';
-import { CHART_END, EVT, FLOOD_YEAR, GROW, MAX_YEAR, PEOPLE, SEG_START, TITLE, TOTAL, segLen, type Person } from './data';
+import { NARRATION, NARR_CLIPS, CHART_END, EVT, FLOOD_YEAR, GROW, MAX_YEAR, PEOPLE, SEG_START, TITLE, TOTAL, segLen, type Person } from './data';
 
 const cl = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 const ease = Easing.bezier(0.33, 0, 0.2, 1);
@@ -300,6 +300,32 @@ const SceneBackdrop: React.FC<{ scenes: Backdrop[]; frame: number }> = ({ scenes
   );
 };
 
+/** 녹음(장면별 파일) + 배경음악. 말하는 동안 음악과 효과음을 줄인다 */
+const MUSIC_VOL = 0.32;
+const speaking = (f: number) => {
+  // 말 앞뒤 12프레임은 부드럽게 줄이고 올린다
+  let v = 0;
+  for (const c of NARR_CLIPS) v = Math.max(v, interpolate(f, [c.from - 12, c.from, c.from + c.frames, c.from + c.frames + 18], [0, 1, 1, 0], cl));
+  return v;
+};
+const Soundtrack: React.FC = () => (
+  <>
+    <Audio src={staticFile('genesis5.wav')} volume={(f) => 1 - 0.45 * speaking(f)} />
+    {NARRATION.music && (
+      <Audio
+        src={staticFile(NARRATION.music)}
+        loop
+        volume={(f) => MUSIC_VOL * (1 - 0.65 * speaking(f)) * interpolate(f, [0, 30, TOTAL - 75, TOTAL - 5], [0, 1, 1, 0], cl)}
+      />
+    )}
+    {NARR_CLIPS.map((c) => (
+      <Sequence key={c.file} from={c.from} durationInFrames={c.frames + 6}>
+        <Audio src={staticFile(c.file)} />
+      </Sequence>
+    ))}
+  </>
+);
+
 export const Genesis5: React.FC<{ backdrop?: Backdrop[] }> = ({ backdrop }) => {
   const frame = useCurrentFrame();
   const focus = focusAt(frame);
@@ -320,7 +346,7 @@ export const Genesis5: React.FC<{ backdrop?: Backdrop[] }> = ({ backdrop }) => {
   return (
     <AbsoluteFill>
       {backdrop ? <SceneBackdrop scenes={backdrop} frame={frame} /> : <Background />}
-      <Audio src={staticFile('genesis5.wav')} />
+      <Soundtrack />
       <AbsoluteFill style={{ fontFamily, color: C.ink }}>
         <Title />
         <div style={{ position: 'absolute', inset: 0, opacity: chartIn * chartOut }}>
