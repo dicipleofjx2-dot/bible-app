@@ -4,6 +4,7 @@
 import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { AI_SCENES } from '../src/floodArt/aiScenes.ts';
 import { G5_SCENES } from '../src/genesis5/aiScenes.ts';
+import { AF_IMAGES, AF_STYLE } from '../src/aifaith/images.ts';
 
 const ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/openai/images/generations';
 const MODEL = 'gemini-2.5-flash-image';
@@ -13,8 +14,8 @@ import { ARK_DESC, STYLE } from './lib/aiStyle.mts';
 
 type Result = { data?: { b64_json: string }[]; error?: { message: string } };
 
-async function gen(name: string, prompt: string, extra: string) {
-  const body = { model: MODEL, prompt: `${prompt} ${extra} ${STYLE}`, n: 1, size: '1792x1024', response_format: 'b64_json' };
+async function gen(name: string, prompt: string, extra: string, style = STYLE) {
+  const body = { model: MODEL, prompt: `${prompt} ${extra} ${style}`, n: 1, size: '1792x1024', response_format: 'b64_json' };
   for (let attempt = 1; attempt <= 3; attempt++) {
     const res = await fetch(ENDPOINT, {
       method: 'POST',
@@ -34,8 +35,9 @@ async function gen(name: string, prompt: string, extra: string) {
   throw new Error(`${name} 생성 실패`);
 }
 
-const SETS: Record<string, { list: { file: string; prompt: string }[]; extra: string }> = {
+const SETS: Record<string, { list: { file: string; prompt: string }[]; extra: string; style?: string }> = {
   flood: { list: AI_SCENES, extra: ARK_DESC },
+  aifaith: { list: AF_IMAGES, extra: '', style: AF_STYLE },
   genesis5: { list: G5_SCENES, extra: '' }, // 방주가 나오는 장면에는 아래에서 ARK_DESC 를 붙인다
 };
 const [set, ...only] = process.argv.slice(2);
@@ -45,5 +47,5 @@ mkdirSync('public/ai', { recursive: true });
 for (const s of cfg.list) {
   const name = s.file.replace(/\.png$/, '');
   if (only.length ? !only.includes(name) : existsSync(`public/ai/${s.file}`)) continue;
-  await gen(name, s.prompt, /\bark\b/i.test(s.prompt) && !cfg.extra ? ARK_DESC : cfg.extra);
+  await gen(name, s.prompt, /\bark\b/i.test(s.prompt) && !cfg.extra ? ARK_DESC : cfg.extra, cfg.style);
 }

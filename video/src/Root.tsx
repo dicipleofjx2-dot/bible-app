@@ -10,6 +10,7 @@ import { Relay } from './relay/Relay';
 import { Flood3D } from './flood3d/Flood3D';
 import { FloodArt } from './floodArt/FloodArt';
 import { FloodAI } from './floodArt/FloodAI';
+import { AIFaith, AIFAITH_TOTAL } from './aifaith/AIFaith';
 import { G5_SCENES } from './genesis5/aiScenes';
 import { TOTAL as RELAY_TOTAL, W as RELAY_W, H as RELAY_H } from './relay/data';
 import { todayDay } from './schedule';
@@ -31,5 +32,6 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Flood3D" component={Flood3D} durationInFrames={FLOOD_TOTAL} fps={FPS} width={WIDTH} height={HEIGHT} />
     <Composition id="FloodArt" component={FloodArt} durationInFrames={FLOOD_TOTAL} fps={FPS} width={WIDTH} height={HEIGHT} />
     <Composition id="FloodAI" component={FloodAI} durationInFrames={FLOOD_TOTAL} fps={FPS} width={WIDTH} height={HEIGHT} />
+    <Composition id="AIFaith" component={AIFaith} durationInFrames={AIFAITH_TOTAL} fps={FPS} width={WIDTH} height={HEIGHT} />
   </>
 );
