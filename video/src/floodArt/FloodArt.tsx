@@ -112,7 +112,7 @@ export const FloodArt: React.FC = () => {
       <AbsoluteFill style={{ background: 'radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.55) 100%)' }} />
       <LevelGraph day={day} />
       <Hud day={day} frame={frame} />
-      <div style={{ position: 'absolute', right: 110, bottom: 96, fontFamily, fontSize: 18, color: 'rgba(246,237,228,0.7)' }}>
+      <div style={{ position: 'absolute', right: 110, top: 312, textAlign: 'right', fontFamily, fontSize: 17, textShadow: '0 1px 3px #000, 0 0 10px rgba(0,0,0,0.9)', color: 'rgba(246,237,228,0.92)' }}>
         그림: {cur.credit} · 퍼블릭 도메인(위키미디어 공용)
       </div>
     </AbsoluteFill>
