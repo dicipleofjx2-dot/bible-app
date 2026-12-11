@@ -12,7 +12,9 @@
     "flood3d": "tsx scripts/gen-flood-audio.mts && tsx scripts/render-comp.mts Flood3D",
     "floodart": "tsx scripts/gen-flood-audio.mts && tsx scripts/render-comp.mts FloodArt",
     "check": "tsx scripts/check-schedule.ts && tsc --noEmit",
-    "floodai": "NODE_USE_ENV_PROXY=1 tsx scripts/gen-flood-ai.mts && tsx scripts/gen-flood-audio.mts && tsx scripts/render-comp.mts FloodAI"
+    "floodai": "NODE_USE_ENV_PROXY=1 tsx scripts/gen-ai.mts flood && tsx scripts/gen-flood-audio.mts && tsx scripts/render-comp.mts FloodAI",
+    "genesis5ai": "NODE_USE_ENV_PROXY=1 tsx scripts/gen-ai.mts genesis5 && tsx scripts/gen-genesis5-audio.mts && tsx scripts/render-comp.mts Genesis5AI",
+    "prompts": "tsx scripts/export-prompts.mts"
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",

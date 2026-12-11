@@ -1,6 +1,7 @@
 import React from 'react';
-import { AbsoluteFill, Audio, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing } from 'remotion';
+import { AbsoluteFill, Audio, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing } from 'remotion';
 import { Background } from '../components/parts';
+import type { Backdrop } from './aiScenes';
 import { C, CHANNEL, fontFamily } from '../theme';
 import { CHART_END, EVT, FLOOD_YEAR, GROW, MAX_YEAR, PEOPLE, SEG_START, TITLE, TOTAL, segLen, type Person } from './data';
 
@@ -273,7 +274,33 @@ const Finale: React.FC = () => {
   );
 };
 
-export const Genesis5: React.FC = () => {
+/** AI 장면판 배경: 장면을 겹쳐 바꾸고 천천히 당기고, 막대가 읽히도록 어둡게 덮는다 */
+const SceneBackdrop: React.FC<{ scenes: Backdrop[]; frame: number }> = ({ scenes, frame }) => {
+  const FADE = 30;
+  return (
+    <AbsoluteFill style={{ backgroundColor: '#0d0a08' }}>
+      {scenes.map((s, i) => {
+        const end = i + 1 < scenes.length ? scenes[i + 1].at : 1e9;
+        if (frame < s.at - FADE || frame > end + FADE) return null;
+        const opacity = interpolate(frame, [s.at - FADE, s.at, end, end + FADE], [i === 0 ? 1 : 0, 1, 1, 0], cl);
+        const p = interpolate(frame, [s.at - FADE, Math.min(end, s.at + 600) + FADE], [0, 1], cl);
+        return (
+          <AbsoluteFill key={s.file} style={{ opacity }}>
+            <Img
+              src={staticFile(`ai/${s.file}`)}
+              style={{ width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${s.zoom[0] + (s.zoom[1] - s.zoom[0]) * p})`, transformOrigin: s.origin }}
+            />
+          </AbsoluteFill>
+        );
+      })}
+      {/* 왼쪽(이름·막대)은 더 어둡게, 가장자리도 어둡게 */}
+      <AbsoluteFill style={{ background: 'linear-gradient(90deg, rgba(13,10,8,0.86) 0%, rgba(13,10,8,0.62) 45%, rgba(13,10,8,0.5) 100%)' }} />
+      <AbsoluteFill style={{ background: 'radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.6) 100%)' }} />
+    </AbsoluteFill>
+  );
+};
+
+export const Genesis5: React.FC<{ backdrop?: Backdrop[] }> = ({ backdrop }) => {
   const frame = useCurrentFrame();
   const focus = focusAt(frame);
   const chartIn = interpolate(frame, [TITLE - 10, TITLE + 10], [0, 1], cl);
@@ -292,7 +319,7 @@ export const Genesis5: React.FC = () => {
 
   return (
     <AbsoluteFill>
-      <Background />
+      {backdrop ? <SceneBackdrop scenes={backdrop} frame={frame} /> : <Background />}
       <Audio src={staticFile('genesis5.wav')} />
       <AbsoluteFill style={{ fontFamily, color: C.ink }}>
         <Title />
