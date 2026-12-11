@@ -6,7 +6,7 @@ import { LIGHTNING, TOTAL, dayAt, frameOfDay, rainAt, waterLevel, MAX_WATER } fr
 import { Hud } from '../flood/Flood';
 import { fontFamily } from '../theme';
 
-type Scene = {
+export type Scene = {
   from: number; // 시작 날
   file: string;
   credit: string;
@@ -30,7 +30,7 @@ const hash = (n: number) => {
   return s - Math.floor(s);
 };
 
-const Painting: React.FC<{ s: Scene; f0: number; f1: number; frame: number }> = ({ s, f0, f1, frame }) => {
+const Painting: React.FC<{ s: Scene; dir: string; f0: number; f1: number; frame: number }> = ({ s, dir, f0, f1, frame }) => {
   if (frame < f0 - FADE || frame > f1 + FADE) return null;
   const p = interpolate(frame, [f0 - FADE, f1 + FADE], [0, 1], cl);
   const opacity = interpolate(frame, [f0 - FADE, f0, f1, f1 + FADE], [0, 1, 1, 0], cl);
@@ -38,7 +38,7 @@ const Painting: React.FC<{ s: Scene; f0: number; f1: number; frame: number }> = 
   return (
     <AbsoluteFill style={{ opacity }}>
       <Img
-        src={staticFile(`art/${s.file}`)}
+        src={staticFile(`${dir}/${s.file}`)}
         style={{
           width: '100%', height: '100%', objectFit: 'cover',
           objectPosition: s.portrait ? `50% ${10 + 80 * p}%` : 'center',
@@ -88,7 +88,9 @@ const LevelGraph: React.FC<{ day: number }> = ({ day }) => {
   );
 };
 
-export const FloodArt: React.FC = () => {
+type GalleryProps = { scenes: Scene[]; dir: string; licence: string };
+
+export const Gallery: React.FC<GalleryProps> = ({ scenes: SCENES, dir, licence }) => {
   const frame = useCurrentFrame();
   const day = dayAt(frame);
   const bounds = SCENES.map((s, i) => [
@@ -102,7 +104,7 @@ export const FloodArt: React.FC = () => {
     <AbsoluteFill style={{ backgroundColor: '#000' }}>
       <Audio src={staticFile('flood.wav')} />
       {SCENES.map((s, i) => (
-        <Painting key={s.file} s={s} f0={bounds[i][0]} f1={bounds[i][1]} frame={frame} />
+        <Painting key={s.file} s={s} dir={dir} f0={bounds[i][0]} f1={bounds[i][1]} frame={frame} />
       ))}
       {/* 폭풍 동안 그림을 어둡게, 번개 때 밝게 */}
       <AbsoluteFill style={{ background: '#05080d', opacity: rainAt(day) * 0.35 }} />
@@ -113,8 +115,10 @@ export const FloodArt: React.FC = () => {
       <LevelGraph day={day} />
       <Hud day={day} frame={frame} />
       <div style={{ position: 'absolute', right: 110, top: 312, textAlign: 'right', fontFamily, fontSize: 17, textShadow: '0 1px 3px #000, 0 0 10px rgba(0,0,0,0.9)', color: 'rgba(246,237,228,0.92)' }}>
-        그림: {cur.credit} · 퍼블릭 도메인(위키미디어 공용)
+        그림: {cur.credit}{licence}
       </div>
     </AbsoluteFill>
   );
 };
+
+export const FloodArt: React.FC = () => <Gallery scenes={SCENES} dir="art" licence=" · 퍼블릭 도메인(위키미디어 공용)" />;

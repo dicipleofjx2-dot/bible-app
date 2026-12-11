@@ -11,7 +11,8 @@
     "relay": "tsx scripts/gen-relay-audio.mts && tsx scripts/render-comp.mts Relay",
     "flood3d": "tsx scripts/gen-flood-audio.mts && tsx scripts/render-comp.mts Flood3D",
     "floodart": "tsx scripts/gen-flood-audio.mts && tsx scripts/render-comp.mts FloodArt",
-    "check": "tsx scripts/check-schedule.ts && tsc --noEmit"
+    "check": "tsx scripts/check-schedule.ts && tsc --noEmit",
+    "floodai": "NODE_USE_ENV_PROXY=1 tsx scripts/gen-flood-ai.mts && tsx scripts/gen-flood-audio.mts && tsx scripts/render-comp.mts FloodAI"
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",

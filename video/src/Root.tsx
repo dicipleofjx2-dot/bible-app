@@ -9,6 +9,7 @@ import { TOTAL as FLOOD_TOTAL } from './flood/data';
 import { Relay } from './relay/Relay';
 import { Flood3D } from './flood3d/Flood3D';
 import { FloodArt } from './floodArt/FloodArt';
+import { FloodAI } from './floodArt/FloodAI';
 import { TOTAL as RELAY_TOTAL, W as RELAY_W, H as RELAY_H } from './relay/data';
 import { todayDay } from './schedule';
 import { FPS, HEIGHT, WIDTH } from './theme';
@@ -25,5 +26,6 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Relay" component={Relay} durationInFrames={RELAY_TOTAL} fps={FPS} width={RELAY_W} height={RELAY_H} />
     <Composition id="Flood3D" component={Flood3D} durationInFrames={FLOOD_TOTAL} fps={FPS} width={WIDTH} height={HEIGHT} />
     <Composition id="FloodArt" component={FloodArt} durationInFrames={FLOOD_TOTAL} fps={FPS} width={WIDTH} height={HEIGHT} />
+    <Composition id="FloodAI" component={FloodAI} durationInFrames={FLOOD_TOTAL} fps={FPS} width={WIDTH} height={HEIGHT} />
   </>
 );
